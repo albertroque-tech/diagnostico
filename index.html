@@ -102,13 +102,6 @@
         <div class="text-[11px] text-[#9A9588]">@albertroque_</div>
       </div>
     </div>
-
-    <!-- Creator Config Button (hidden automatically when exported for production) -->
-    <button id="btnOpenAdmin" type="button"
-      class="text-[11px] px-2.5 py-1.5 rounded-lg bg-[#1F1E1A] hover:bg-[#2A2822] border border-[#3A372E] text-[#C7C1B2] transition flex items-center gap-1.5">
-      <span>⚙</span>
-      <span>Configurar Links &amp; Leads</span>
-    </button>
   </header>
 
   <!-- Main Centered Quiz Container (Mobile-First for Instagram Bio) -->
@@ -316,68 +309,6 @@
   <footer class="w-full max-w-2xl mx-auto px-4 pb-6 pt-2 text-center text-[11px] text-[#757166]">
     © Escola do Caminho — Ensino Bíblico, Hermenêutica e Formação de Pregadores
   </footer>
-
-  <!-- Creator Configuration & Leads Modal -->
-  <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-    <div class="bg-[#1C1B18] border border-[#3E3B32] rounded-2xl max-w-xl w-full max-h-[88vh] flex flex-col overflow-hidden shadow-2xl">
-      <div class="p-4 sm:p-5 border-b border-[#2E2C25] flex items-center justify-between">
-        <div>
-          <h3 class="font-serif-editorial text-2xl font-semibold text-[#F4F1EA]">Configuração do Quiz para sua Bio</h3>
-          <p class="text-xs text-[#9E998B]">Insira seus links reais da Hotmart e baixe o HTML pronto para publicar</p>
-        </div>
-        <button id="btnCloseAdmin" type="button" class="w-8 h-8 rounded-lg bg-[#282620] hover:bg-[#35322A] text-[#ECE8DC] flex items-center justify-center">✕</button>
-      </div>
-
-      <div class="p-4 sm:p-5 overflow-y-auto space-y-4 text-xs">
-        <div>
-          <label for="cfgLinkLendo" class="block text-[#D8D3C5] font-medium mb-1">Checkout Hotmart — Lendo a Bíblia Sem Medo (R$ 27,00)</label>
-          <input id="cfgLinkLendo" type="url" placeholder="https://pay.hotmart.com/..." class="w-full rounded-lg px-3 py-2 text-xs" />
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label for="cfgLinkEscolaMensal" class="block text-[#D8D3C5] font-medium mb-1">Checkout — Escola Mensal (R$ 49,90)</label>
-            <input id="cfgLinkEscolaMensal" type="url" placeholder="https://pay.hotmart.com/..." class="w-full rounded-lg px-3 py-2 text-xs" />
-          </div>
-          <div>
-            <label for="cfgLinkEscolaAnual" class="block text-[#D8D3C5] font-medium mb-1">Checkout — Escola Anual (R$ 497,00)</label>
-            <input id="cfgLinkEscolaAnual" type="url" placeholder="https://pay.hotmart.com/..." class="w-full rounded-lg px-3 py-2 text-xs" />
-          </div>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label for="cfgWhatsapp" class="block text-[#D8D3C5] font-medium mb-1">Seu WhatsApp (opcional, só números)</label>
-            <input id="cfgWhatsapp" type="text" placeholder="5547999999999" class="w-full rounded-lg px-3 py-2 text-xs" />
-          </div>
-          <div>
-            <label for="cfgWebhook" class="block text-[#D8D3C5] font-medium mb-1">Webhook de Leads (Make/n8n/Formspree)</label>
-            <input id="cfgWebhook" type="url" placeholder="https://hook.us1.make.com/..." class="w-full rounded-lg px-3 py-2 text-xs" />
-          </div>
-        </div>
-
-        <div class="bg-[#141311] border border-[#2B2922] rounded-xl p-3.5 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <span class="font-medium text-[#E5E0D3]">Respostas registradas neste navegador: <strong id="leadsCount" class="text-[#C5A059]">0</strong></span>
-            <button id="btnExportCsv" type="button" class="px-2.5 py-1 rounded bg-[#27251F] hover:bg-[#343129] border border-[#3E3B32] text-[#DEC082]">
-              Baixar CSV
-            </button>
-          </div>
-          <p class="text-[11px] text-[#8E897C] leading-relaxed">
-            Para receber respostas de qualquer visitante na sua bio, conecte um Webhook gratuito (Formspree, Make ou Google Apps Script) ou ative o botão de WhatsApp acima.
-          </p>
-        </div>
-
-        <div class="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-[#2E2C25]">
-          <button id="btnSaveConfig" type="button"
-            class="px-4 py-2 rounded-lg bg-[#2B2922] hover:bg-[#38352C] border border-[#474338] text-[#F4F1EA] font-medium transition">
-            Salvar Alterações
-          </button>
-          <button id="btnDownloadPublished" type="button"
-            class="px-4 py-2 rounded-lg bg-[#C5A059] hover:bg-[#D6B36D] text-[#141412] font-semibold transition">
-            Baixar HTML Pronto para Publicar
-          </button>
-        </div>
-      </div>
-    </div>
   </div>
 
   <!-- Toast -->
@@ -392,7 +323,7 @@
         linkEscolaAnual: 'https://pay.hotmart.com/D103432259Y?off=ao4gjmym&src=diagnostico_bio',
         whatsapp: '',
         webhookUrl: 'https://script.google.com/macros/s/AKfycbyoPZ7hsrGxi4tBokkT5-dtSjReJw1HtUIgnF0ImWy5GYeQU84VsdpbTfEJJCHgg_kKJg/exec',
-        hideAdmin: false
+        hideAdmin: true
       };
       // EMBEDDED_CONFIG_END
 
@@ -929,7 +860,6 @@
 
         leads.push(entry);
         saveLeadsStorage();
-        updateLeadsCount();
 
         if (!skipped && config.webhookUrl && config.webhookUrl.startsWith('https://')) {
           try {
@@ -944,11 +874,6 @@
             // Silently fail open so user always sees their diagnosis
           }
         }
-      }
-
-      function updateLeadsCount() {
-        const el = document.getElementById('leadsCount');
-        if (el) el.textContent = String(leads.length);
       }
 
       // Bindings
@@ -1002,102 +927,8 @@
         updateProgress();
         document.getElementById('screenWelcome').classList.remove('hidden');
       });
-
-      // Admin Modal Logic
-      const adminModal = document.getElementById('adminModal');
-      const btnOpenAdmin = document.getElementById('btnOpenAdmin');
-
-      function openAdmin() {
-        document.getElementById('cfgLinkLendo').value = config.linkLendo || '';
-        document.getElementById('cfgLinkEscolaMensal').value = config.linkEscolaMensal || '';
-        document.getElementById('cfgLinkEscolaAnual').value = config.linkEscolaAnual || '';
-        document.getElementById('cfgWhatsapp').value = config.whatsapp || '';
-        document.getElementById('cfgWebhook').value = config.webhookUrl || '';
-        updateLeadsCount();
-        adminModal.classList.remove('hidden');
-        adminModal.classList.add('flex');
-      }
-
-      function closeAdmin() {
-        adminModal.classList.add('hidden');
-        adminModal.classList.remove('flex');
-      }
-
-      btnOpenAdmin.addEventListener('click', openAdmin);
-      document.getElementById('btnCloseAdmin').addEventListener('click', closeAdmin);
-      adminModal.addEventListener('click', (e) => { if (e.target === adminModal) closeAdmin(); });
-
-      function readAdminInputs() {
-        config.linkLendo = document.getElementById('cfgLinkLendo').value.trim() || DEFAULT_CONFIG.linkLendo;
-        config.linkEscolaMensal = document.getElementById('cfgLinkEscolaMensal').value.trim() || DEFAULT_CONFIG.linkEscolaMensal;
-        config.linkEscolaAnual = document.getElementById('cfgLinkEscolaAnual').value.trim() || DEFAULT_CONFIG.linkEscolaAnual;
-        config.whatsapp = document.getElementById('cfgWhatsapp').value.trim();
-        config.webhookUrl = document.getElementById('cfgWebhook').value.trim();
-        saveConfigStorage();
-      }
-
-      document.getElementById('btnSaveConfig').addEventListener('click', () => {
-        readAdminInputs();
-        if (currentStep === 6) renderResult();
-        closeAdmin();
-        showToast('Links e configurações salvos!');
-      });
-
-      document.getElementById('btnExportCsv').addEventListener('click', () => {
-        if (!leads.length) {
-          showToast('Ainda não há respostas registradas.');
-          return;
-        }
-        const header = ['Data', 'Nome', 'Email', 'WhatsApp', 'Recomendacao', 'Respostas'];
-        const rows = leads.map((l) => [
-          l.timestamp, l.name, l.email, l.whatsapp, l.recommendation, l.answers
-        ].map((v) => `"${String(v || '').replace(/"/g, '""')}"`).join(','));
-        const csv = [header.join(','), ...rows].join('\n');
-        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'leads-diagnostico-escola-do-caminho.csv';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-        showToast('Arquivo CSV baixado!');
-      });
-
-      document.getElementById('btnDownloadPublished').addEventListener('click', () => {
-        readAdminInputs();
-        const publishedCfg = {
-          linkLendo: config.linkLendo,
-          linkEscolaMensal: config.linkEscolaMensal,
-          linkEscolaAnual: config.linkEscolaAnual,
-          whatsapp: config.whatsapp,
-          webhookUrl: config.webhookUrl,
-          hideAdmin: true
-        };
-        const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-        const replaced = fullHtml.replace(
-          /\/\/ EMBEDDED_CONFIG_START[\s\S]*?\/\/ EMBEDDED_CONFIG_END/,
-          `// EMBEDDED_CONFIG_START\n      const DEFAULT_CONFIG = ${JSON.stringify(publishedCfg, null, 6)};\n      // EMBEDDED_CONFIG_END`
-        );
-        const blob = new Blob([replaced], { type: 'text/html;charset=utf-8;' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'index.html';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-        showToast('index.html pronto para publicar na sua bio foi baixado!');
-      });
-
       // Init
       loadStorage();
-      if (DEFAULT_CONFIG.hideAdmin) {
-        btnOpenAdmin.classList.add('hidden');
-      }
-      updateLeadsCount();
     })();
   </script>
 </body>
