@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diagnóstico Bíblico — Escola do Caminho | Albert Roque</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #141412;
+      --bg-card: #1C1B18;
+      --bg-card-hover: #24231E;
+      --border-subtle: rgba(197, 160, 89, 0.24);
+      --border-strong: rgba(197, 160, 89, 0.65);
+      --gold: #C5A059;
+      --gold-light: #DEC082;
+      --ivory: #F4F1EA;
+      --muted: #ACA79A;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(197, 160, 89, 0.08), transparent 55%),
+        radial-gradient(circle at 80% 100%, rgba(64, 68, 45, 0.14), transparent 50%);
+      color: var(--ivory);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-serif-editorial { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .font-cinzel { font-family: 'Cinzel', Georgia, serif; }
+
+    .editorial-frame {
+      position: relative;
+      background: linear-gradient(180deg, #1C1B18 0%, #171613 100%);
+      border: 1px solid rgba(197, 160, 89, 0.28);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+    }
+    .editorial-frame::before {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(197, 160, 89, 0.14);
+      border-radius: 14px;
+      pointer-events: none;
+    }
+
+    .option-card {
+      background: #171613;
+      border: 1px solid rgba(244, 241, 234, 0.12);
+      transition: all 0.18s ease;
+    }
+    .option-card:hover {
+      background: #22211C;
+      border-color: rgba(197, 160, 89, 0.55);
+      transform: translateY(-1px);
+    }
+    .option-card.selected {
+      background: rgba(197, 160, 89, 0.12);
+      border-color: #C5A059;
+      box-shadow: 0 0 0 1px rgba(197, 160, 89, 0.35);
+    }
+
+    .fade-in {
+      animation: fadeUp 0.28s ease forwards;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    input[type="text"], input[type="email"], input[type="tel"], input[type="url"] {
+      background: #12110F;
+      border: 1px solid #35332C;
+      color: #F4F1EA;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    input:focus {
+      outline: none;
+      border-color: #C5A059;
+      box-shadow: 0 0 0 2px rgba(197, 160, 89, 0.2);
+    }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+  <!-- Top Minimal Bar -->
+  <header class="w-full max-w-2xl mx-auto px-4 pt-5 pb-2 flex items-center justify-between">
+    <div class="flex items-center gap-2.5">
+      <div class="w-8 h-8 rounded-full border border-[#C5A059]/60 bg-[#1B1A16] flex items-center justify-center font-cinzel text-xs font-semibold text-[#C5A059]">
+        EC
+      </div>
+      <div class="leading-tight">
+        <div class="font-cinzel text-[11px] tracking-[0.2em] text-[#C5A059] uppercase">Escola do Caminho</div>
+        <div class="text-[11px] text-[#9A9588]">@albertroque_</div>
+      </div>
+    </div>
+
+    <!-- Creator Config Button (hidden automatically when exported for production) -->
+    <button id="btnOpenAdmin" type="button"
+      class="text-[11px] px-2.5 py-1.5 rounded-lg bg-[#1F1E1A] hover:bg-[#2A2822] border border-[#3A372E] text-[#C7C1B2] transition flex items-center gap-1.5">
+      <span>⚙</span>
+      <span>Configurar Links &amp; Leads</span>
+    </button>
+  </header>
+
+  <!-- Main Centered Quiz Container (Mobile-First for Instagram Bio) -->
+  <main class="flex-1 w-full max-w-2xl mx-auto px-4 py-4 sm:py-6 flex flex-col justify-center">
+    <div id="quizShell" class="editorial-frame rounded-2xl p-6 sm:p-10 relative z-10">
+
+      <!-- Progress Header (Visible on Questions & Form) -->
+      <div id="progressArea" class="hidden mb-7">
+        <div class="flex items-center justify-between text-[11px] text-[#ACA79A] mb-2">
+          <span id="progressStepLabel" class="font-cinzel tracking-[0.16em] uppercase text-[#C5A059]">Pergunta 1 de 5</span>
+          <span id="progressPercent">20%</span>
+        </div>
+        <div class="w-full h-1 bg-[#292721] rounded-full overflow-hidden">
+          <div id="progressBar" class="h-full bg-[#C5A059] transition-all duration-300" style="width: 20%"></div>
+        </div>
+      </div>
+
+      <!-- SCREEN 0: WELCOME -->
+      <section id="screenWelcome" class="fade-in text-center space-y-6 py-2">
+        <div class="inline-block px-3 py-1 rounded-full border border-[#C5A059]/40 bg-[#C5A059]/10 font-cinzel text-[10px] sm:text-[11px] tracking-[0.2em] uppercase text-[#DEC082]">
+          Diagnóstico de Leitura &amp; Ensino Bíblico
+        </div>
+
+        <h1 class="font-serif-editorial text-3xl sm:text-5xl font-semibold text-[#F4F1EA] leading-[1.12]">
+          Qual é o próximo passo certo para a sua caminhada nas Escrituras?
+        </h1>
+
+        <p class="text-sm sm:text-base text-[#BCB6A7] max-w-lg mx-auto leading-relaxed">
+          Responda 5 perguntas rápidas em menos de 2 minutos. Você receberá uma leitura honesta do seu momento atual e descobrirá qual trilha da <span class="text-[#F4F1EA]">Escola do Caminho</span> faz mais sentido para você hoje.
+        </p>
+
+        <div class="pt-2">
+          <button id="btnStartQuiz" type="button"
+            class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-[#C5A059] hover:bg-[#D5B26E] text-[#141412] font-semibold text-sm sm:text-base tracking-wide transition shadow-lg">
+            Começar Diagnóstico →
+          </button>
+        </div>
+
+        <div class="pt-4 border-t border-[#2B2922] flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[11px] text-[#8E897C]">
+          <span>• Gratuito e sem rodeios</span>
+          <span>• Leva menos de 2 minutos</span>
+          <span>• Resultado personalizado na hora</span>
+        </div>
+      </section>
+
+      <!-- SCREEN 1..5: QUESTION -->
+      <section id="screenQuestion" class="hidden fade-in space-y-6">
+        <div class="space-y-2">
+          <p id="qContext" class="text-xs text-[#C5A059] font-medium"></p>
+          <h2 id="qTitle" class="font-serif-editorial text-2xl sm:text-3xl font-semibold text-[#F4F1EA] leading-snug"></h2>
+        </div>
+
+        <div id="qOptions" class="space-y-3">
+          <!-- Options injected by JS -->
+        </div>
+
+        <div class="pt-3 flex items-center justify-between border-t border-[#2A2821]">
+          <button id="btnBack" type="button"
+            class="text-xs text-[#A7A295] hover:text-[#F4F1EA] px-3 py-2 rounded-lg hover:bg-[#23221D] transition">
+            ← Voltar
+          </button>
+          <span class="text-[11px] text-[#7D786C]">Selecione uma opção para avançar</span>
+        </div>
+      </section>
+
+      <!-- SCREEN 6: LEAD CAPTURE FORM -->
+      <section id="screenForm" class="hidden fade-in space-y-6">
+        <div class="space-y-2 text-center sm:text-left">
+          <div class="font-cinzel text-[11px] tracking-[0.18em] uppercase text-[#C5A059]">Último passo</div>
+          <h2 class="font-serif-editorial text-3xl sm:text-4xl font-semibold text-[#F4F1EA] leading-tight">
+            Seu diagnóstico está pronto.
+          </h2>
+          <p class="text-sm text-[#B7B2A4] leading-relaxed">
+            Preencha abaixo para liberar sua análise personalizada e receber orientações de estudo da Escola do Caminho.
+          </p>
+        </div>
+
+        <form id="leadForm" class="space-y-4" novalidate>
+          <div>
+            <label for="leadName" class="block text-xs font-medium text-[#D5D0C3] mb-1.5">Seu nome *</label>
+            <input id="leadName" type="text" required placeholder="Como prefere ser chamado(a)?"
+              class="w-full rounded-xl px-4 py-3 text-sm" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label for="leadEmail" class="block text-xs font-medium text-[#D5D0C3] mb-1.5">Seu melhor e-mail *</label>
+              <input id="leadEmail" type="email" required placeholder="voce@exemplo.com"
+                class="w-full rounded-xl px-4 py-3 text-sm" />
+            </div>
+            <div>
+              <label for="leadWhatsapp" class="block text-xs font-medium text-[#D5D0C3] mb-1.5">WhatsApp (com DDD) *</label>
+              <input id="leadWhatsapp" type="tel" required placeholder="(47) 99999-9999"
+                class="w-full rounded-xl px-4 py-3 text-sm" />
+            </div>
+          </div>
+
+          <p id="formError" class="hidden text-xs text-[#E89B93] bg-[#301E1C] border border-[#52312E] rounded-lg px-3 py-2"></p>
+
+          <button id="btnSubmitForm" type="submit"
+            class="w-full py-3.5 rounded-xl bg-[#C5A059] hover:bg-[#D5B26E] text-[#141412] font-semibold text-sm sm:text-base transition shadow-lg">
+            Ver Meu Diagnóstico Completo →
+          </button>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <button id="btnFormBack" type="button" class="text-xs text-[#9E998B] hover:text-[#F4F1EA]">
+              ← Revisar última resposta
+            </button>
+            <button id="btnSkipForm" type="button" class="text-[11px] text-[#8E897C] hover:text-[#D8D3C5] underline underline-offset-2">
+              Ver resultado sem preencher
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- SCREEN 7: PERSONALIZED RESULT -->
+      <section id="screenResult" class="hidden fade-in space-y-6">
+        <div class="space-y-2">
+          <div id="resBadge" class="inline-block px-3 py-1 rounded-full border border-[#C5A059]/50 bg-[#C5A059]/12 font-cinzel text-[10px] tracking-[0.18em] uppercase text-[#DEC082]">
+            Diagnóstico Concluído
+          </div>
+          <h2 id="resHeadline" class="font-serif-editorial text-3xl sm:text-4xl font-semibold text-[#F4F1EA] leading-tight"></h2>
+          <p id="resMirror" class="text-sm sm:text-[15px] text-[#C8C3B5] leading-relaxed"></p>
+        </div>
+
+        <!-- 3 Diagnostic Indicators -->
+        <div class="bg-[#131210] border border-[#2C2A23] rounded-xl p-4 sm:p-5 space-y-3.5">
+          <div class="font-cinzel text-[10px] tracking-[0.18em] uppercase text-[#9E998B]">
+            Retrato do seu momento atual
+          </div>
+          <div id="resMeters" class="space-y-3">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Insight / Consciência -->
+        <div class="border-l-2 border-[#C5A059] pl-4 py-1 space-y-1.5">
+          <div class="text-xs font-semibold uppercase tracking-wider text-[#C5A059]">O ponto de virada para você</div>
+          <p id="resTurningPoint" class="font-serif-editorial italic text-lg sm:text-xl text-[#F4F1EA] leading-snug"></p>
+        </div>
+
+        <!-- Recommended Course Card -->
+        <div class="bg-gradient-to-b from-[#23211A] to-[#191814] border border-[#C5A059]/55 rounded-2xl p-5 sm:p-6 space-y-4 shadow-xl">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-cinzel text-[10px] tracking-[0.18em] uppercase text-[#C5A059]">Caminho Recomendado Para Você</span>
+            <span id="resTag" class="text-[11px] px-2.5 py-0.5 rounded-full bg-[#C5A059]/15 text-[#DEC082] border border-[#C5A059]/30"></span>
+          </div>
+
+          <div>
+            <h3 id="resProductTitle" class="font-serif-editorial text-2xl sm:text-3xl font-semibold text-[#F4F1EA]"></h3>
+            <p id="resProductSub" class="text-xs sm:text-sm text-[#BDB7A8] mt-1 leading-relaxed"></p>
+          </div>
+
+          <ul id="resBullets" class="space-y-2 text-xs sm:text-sm text-[#E2DDD0]">
+            <!-- Populated by JS -->
+          </ul>
+
+          <div id="resPricingBox" class="bg-[#151411] border border-[#353228] rounded-xl p-4 space-y-2.5">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="pt-1 space-y-2.5">
+            <div id="resButtonsGrid" class="grid grid-cols-1 gap-2.5">
+              <a id="resPrimaryCta" href="#" target="_blank" rel="noopener noreferrer"
+                class="block w-full text-center py-3.5 px-4 rounded-xl bg-[#C5A059] hover:bg-[#D7B570] text-[#141412] font-semibold text-sm sm:text-[15px] transition shadow-md">
+                Garantir meu acesso →
+              </a>
+              <a id="resSecondaryPlanCta" href="#" target="_blank" rel="noopener noreferrer"
+                class="hidden w-full text-center py-3.5 px-4 rounded-xl bg-[#29261E] hover:bg-[#363226] border border-[#C5A059]/70 text-[#F4F1EA] font-semibold text-sm sm:text-[15px] transition shadow-md">
+                Assinar Plano Anual →
+              </a>
+            </div>
+            <p class="text-center text-[11px] text-[#9E998B]">
+              Acesso imediato pela Hotmart • Garantia incondicional de 7 dias
+            </p>
+            <a id="resWhatsappCta" href="#" target="_blank" rel="noopener noreferrer"
+              class="hidden w-full text-center py-2.5 px-4 rounded-xl bg-[#1F241A] hover:bg-[#2A3122] border border-[#49553B] text-[#DCE6CF] text-xs sm:text-sm font-medium transition">
+              Tirar dúvidas pelo WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <!-- Secondary Alternative Option -->
+        <div class="bg-[#151411] border border-[#2B2922] rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="text-[11px] text-[#9E998B]" id="resAltPrefix">Prefere outra abordagem?</div>
+            <div class="text-xs sm:text-sm text-[#E5E0D3] font-medium" id="resAltTitle"></div>
+          </div>
+          <a id="resAltLink" href="#" target="_blank" rel="noopener noreferrer"
+            class="shrink-0 text-xs font-medium px-3.5 py-2 rounded-lg bg-[#23221D] hover:bg-[#2F2D26] border border-[#3E3B32] text-[#DEC082] text-center transition">
+            Ver esta opção
+          </a>
+        </div>
+
+        <div class="flex items-center justify-between pt-2 border-t border-[#292720] text-xs text-[#8E897C]">
+          <button id="btnRestart" type="button" class="hover:text-[#F4F1EA] underline underline-offset-2">
+            Refazer diagnóstico
+          </button>
+          <span>Escola do Caminho • Albert Roque</span>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="w-full max-w-2xl mx-auto px-4 pb-6 pt-2 text-center text-[11px] text-[#757166]">
+    © Escola do Caminho — Ensino Bíblico, Hermenêutica e Formação de Pregadores
+  </footer>
+
+  <!-- Creator Configuration & Leads Modal -->
+  <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="bg-[#1C1B18] border border-[#3E3B32] rounded-2xl max-w-xl w-full max-h-[88vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="p-4 sm:p-5 border-b border-[#2E2C25] flex items-center justify-between">
+        <div>
+          <h3 class="font-serif-editorial text-2xl font-semibold text-[#F4F1EA]">Configuração do Quiz para sua Bio</h3>
+          <p class="text-xs text-[#9E998B]">Insira seus links reais da Hotmart e baixe o HTML pronto para publicar</p>
+        </div>
+        <button id="btnCloseAdmin" type="button" class="w-8 h-8 rounded-lg bg-[#282620] hover:bg-[#35322A] text-[#ECE8DC] flex items-center justify-center">✕</button>
+      </div>
+
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-4 text-xs">
+        <div>
+          <label for="cfgLinkLendo" class="block text-[#D8D3C5] font-medium mb-1">Checkout Hotmart — Lendo a Bíblia Sem Medo (R$ 27,00)</label>
+          <input id="cfgLinkLendo" type="url" placeholder="https://pay.hotmart.com/..." class="w-full rounded-lg px-3 py-2 text-xs" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="cfgLinkEscolaMensal" class="block text-[#D8D3C5] font-medium mb-1">Checkout — Escola Mensal (R$ 49,90)</label>
+            <input id="cfgLinkEscolaMensal" type="url" placeholder="https://pay.hotmart.com/..." class="w-full rounded-lg px-3 py-2 text-xs" />
+          </div>
+          <div>
+            <label for="cfgLinkEscolaAnual" class="block text-[#D8D3C5] font-medium mb-1">Checkout — Escola Anual (R$ 497,00)</label>
+            <input id="cfgLinkEscolaAnual" type="url" placeholder="https://pay.hotmart.com/..." class="w-full rounded-lg px-3 py-2 text-xs" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="cfgWhatsapp" class="block text-[#D8D3C5] font-medium mb-1">Seu WhatsApp (opcional, só números)</label>
+            <input id="cfgWhatsapp" type="text" placeholder="5547999999999" class="w-full rounded-lg px-3 py-2 text-xs" />
+          </div>
+          <div>
+            <label for="cfgWebhook" class="block text-[#D8D3C5] font-medium mb-1">Webhook de Leads (Make/n8n/Formspree)</label>
+            <input id="cfgWebhook" type="url" placeholder="https://hook.us1.make.com/..." class="w-full rounded-lg px-3 py-2 text-xs" />
+          </div>
+        </div>
+
+        <div class="bg-[#141311] border border-[#2B2922] rounded-xl p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="font-medium text-[#E5E0D3]">Respostas registradas neste navegador: <strong id="leadsCount" class="text-[#C5A059]">0</strong></span>
+            <button id="btnExportCsv" type="button" class="px-2.5 py-1 rounded bg-[#27251F] hover:bg-[#343129] border border-[#3E3B32] text-[#DEC082]">
+              Baixar CSV
+            </button>
+          </div>
+          <p class="text-[11px] text-[#8E897C] leading-relaxed">
+            Para receber respostas de qualquer visitante na sua bio, conecte um Webhook gratuito (Formspree, Make ou Google Apps Script) ou ative o botão de WhatsApp acima.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-[#2E2C25]">
+          <button id="btnSaveConfig" type="button"
+            class="px-4 py-2 rounded-lg bg-[#2B2922] hover:bg-[#38352C] border border-[#474338] text-[#F4F1EA] font-medium transition">
+            Salvar Alterações
+          </button>
+          <button id="btnDownloadPublished" type="button"
+            class="px-4 py-2 rounded-lg bg-[#C5A059] hover:bg-[#D6B36D] text-[#141412] font-semibold transition">
+            Baixar HTML Pronto para Publicar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toastArea" class="fixed bottom-4 right-4 z-50 space-y-2 pointer-events-none"></div>
+
+  <script>
+    (() => {
+      // EMBEDDED_CONFIG_START
+      const DEFAULT_CONFIG = {
+        linkLendo: 'https://pay.hotmart.com/E106341725F?off=3sewlmol&src=diagnostico_bio',
+        linkEscolaMensal: 'https://pay.hotmart.com/D103432259Y?off=41lafucl&src=diagnostico_bio',
+        linkEscolaAnual: 'https://pay.hotmart.com/D103432259Y?off=ao4gjmym&src=diagnostico_bio',
+        whatsapp: '',
+        webhookUrl: 'https://script.google.com/macros/s/AKfycbyoPZ7hsrGxi4tBokkT5-dtSjReJw1HtUIgnF0ImWy5GYeQU84VsdpbTfEJJCHgg_kKJg/exec',
+        hideAdmin: false
+      };
+      // EMBEDDED_CONFIG_END
+
+      const CFG_KEY = 'ec_quiz_config_v1';
+      const LEADS_KEY = 'ec_quiz_leads_v1';
+
+      let config = { ...DEFAULT_CONFIG };
+      let leads = [];
+
+      function loadStorage() {
+        try {
+          if (!DEFAULT_CONFIG.hideAdmin) {
+            const c = localStorage.getItem(CFG_KEY);
+            if (c) {
+              const saved = JSON.parse(c);
+              const validHotmart = (u) => u && !u.includes('instagram.com/albertroque_');
+              config = {
+                ...DEFAULT_CONFIG,
+                ...saved,
+                linkLendo: validHotmart(saved.linkLendo) ? saved.linkLendo : DEFAULT_CONFIG.linkLendo,
+                linkEscolaMensal: validHotmart(saved.linkEscolaMensal) ? saved.linkEscolaMensal : DEFAULT_CONFIG.linkEscolaMensal,
+                linkEscolaAnual: validHotmart(saved.linkEscolaAnual) ? saved.linkEscolaAnual : DEFAULT_CONFIG.linkEscolaAnual,
+                webhookUrl: saved.webhookUrl || DEFAULT_CONFIG.webhookUrl
+              };
+            }
+          }
+          const l = localStorage.getItem(LEADS_KEY);
+          if (l) leads = JSON.parse(l);
+        } catch (_) {}
+      }
+
+      function saveConfigStorage() {
+        try { localStorage.setItem(CFG_KEY, JSON.stringify(config)); } catch (_) {}
+      }
+
+      function saveLeadsStorage() {
+        try { localStorage.setItem(LEADS_KEY, JSON.stringify(leads)); } catch (_) {}
+      }
+
+      const QUESTIONS = [
+        {
+          id: 'dificuldade',
+          context: 'Sobre o seu momento atual com a Bíblia',
+          title: 'Quando você abre a Bíblia para estudar sozinho(a), o que mais acontece hoje?',
+          options: [
+            {
+              label: 'Sinto insegurança para interpretar textos difíceis',
+              desc: 'Tenho receio de entender errado ou tirar o versículo do contexto.',
+              track: 'lendo',
+              weight: 3,
+              metrics: { clareza: 24, metodo: 22, ensino: 18 }
+            },
+            {
+              label: 'Começo motivado(a), mas leio sem método e travo',
+              desc: 'Falta um passo a passo simples para extrair sentido real da passagem.',
+              track: 'lendo',
+              weight: 3,
+              metrics: { clareza: 38, metodo: 22, ensino: 24 }
+            },
+            {
+              label: 'Entendo a leitura básica, mas quero aprofundar em teologia',
+              desc: 'Sinto falta de visão histórica, panorama bíblico e base doutrinária sólida.',
+              track: 'escola',
+              weight: 3,
+              metrics: { clareza: 65, metodo: 55, ensino: 55 }
+            },
+            {
+              label: 'Preciso transformar meu estudo em pregações e aulas claras',
+              desc: 'Estudo bastante, mas quero método para estruturar e comunicar melhor.',
+              track: 'escola',
+              weight: 4,
+              metrics: { clareza: 78, metodo: 68, ensino: 76 }
+            }
+          ]
+        },
+        {
+          id: 'ensino',
+          context: 'Sobre o seu papel na igreja ou nos estudos',
+          title: 'Hoje, você ensina, prega ou conduz estudos bíblicos?',
+          options: [
+            {
+              label: 'Ainda não — quero primeiro construir segurança na minha leitura pessoal',
+              desc: 'Meu foco agora é ler a Bíblia com clareza no dia a dia.',
+              track: 'lendo',
+              weight: 3,
+              metrics: { clareza: 32, metodo: 30, ensino: 16 }
+            },
+            {
+              label: 'Raramente, mas desejo estar preparado(a) quando surgir a oportunidade',
+              desc: 'Quero sair da superfície antes de assumir compromissos maiores.',
+              track: 'lendo',
+              weight: 1,
+              metrics: { clareza: 55, metodo: 45, ensino: 40 }
+            },
+            {
+              label: 'Sim, ensino em pequenos grupos, célula ou Escola Bíblica',
+              desc: 'Quero mais profundidade e segurança para responder perguntas difíceis.',
+              track: 'escola',
+              weight: 3,
+              metrics: { clareza: 65, metodo: 60, ensino: 70 }
+            },
+            {
+              label: 'Sim, prego ou lidero regularmente e busco mentoria contínua',
+              desc: 'Quero afinar exegese, hermenêutica e estrutura de sermões.',
+              track: 'escola',
+              weight: 4,
+              metrics: { clareza: 84, metodo: 76, ensino: 90 }
+            }
+          ]
+        },
+        {
+          id: 'textos',
+          context: 'Sobre profundidade e interpretação',
+          title: 'Como você reage diante de livros mais densos, como os Profetas ou cartas de Paulo?',
+          options: [
+            {
+              label: 'Costumo pular ou deixar para depois porque parecem complexos demais',
+              desc: 'Prefiro textos mais conhecidos para não me sentir perdido(a).',
+              track: 'lendo',
+              weight: 3,
+              metrics: { clareza: 22, metodo: 24, ensino: 18 }
+            },
+            {
+              label: 'Leio, mas fico dependente de comentários prontos ou vídeos soltos',
+              desc: 'Quero aprender a olhar para o texto com meus próprios olhos.',
+              track: 'lendo',
+              weight: 2,
+              metrics: { clareza: 45, metodo: 40, ensino: 40 }
+            },
+            {
+              label: 'Consigo ler, mas quero dominar contexto histórico e linha teológica',
+              desc: 'Quero conectar Antigo e Novo Testamento com coerência.',
+              track: 'escola',
+              weight: 3,
+              metrics: { clareza: 65, metodo: 60, ensino: 60 }
+            },
+            {
+              label: 'Já estudo com regularidade e quero aprender a pregar nesses livros',
+              desc: 'Busco acompanhamento teológico sério e aplicável ao púlpito.',
+              track: 'escola',
+              weight: 4,
+              metrics: { clareza: 86, metodo: 82, ensino: 86 }
+            }
+          ]
+        },
+        {
+          id: 'objetivo',
+          context: 'Sobre o que mais transformaria sua rotina',
+          title: 'Se você pudesse conquistar apenas um destes avanços nos próximos 90 dias, qual escolheria?',
+          options: [
+            {
+              label: 'Perder o medo de interpretar a Bíblia e ter um roteiro claro de leitura',
+              desc: 'Abrir qualquer capítulo sabendo exatamente como observar e entender.',
+              track: 'lendo',
+              weight: 4,
+              metrics: { clareza: 40, metodo: 35, ensino: 30 }
+            },
+            {
+              label: 'Criar constância devocional com profundidade, sem superficialidade',
+              desc: 'Trocar frases soltas por uma leitura bíblica madura e serena.',
+              track: 'lendo',
+              weight: 2,
+              metrics: { clareza: 50, metodo: 45, ensino: 35 }
+            },
+            {
+              label: 'Construir uma base teológica completa e organizada do zero ao avançado',
+              desc: 'Estudar História da Bíblia, Introdução à Teologia e Hermenêutica em ordem.',
+              track: 'escola',
+              weight: 3,
+              metrics: { clareza: 65, metodo: 65, ensino: 65 }
+            },
+            {
+              label: 'Dominar um método sólido para preparar pregações e aulas memoráveis',
+              desc: 'Unir fidelidade bíblica, clareza didática e acompanhamento em comunidade.',
+              track: 'escola',
+              weight: 4,
+              metrics: { clareza: 84, metodo: 82, ensino: 90 }
+            }
+          ]
+        },
+        {
+          id: 'formato',
+          context: 'Sobre o seu ritmo de aprendizado agora',
+          title: 'Qual formato combina melhor com o passo que você quer dar hoje?',
+          options: [
+            {
+              label: 'Um treinamento direto ao ponto para destravar minha leitura hoje mesmo',
+              desc: 'Aulas práticas, objetivas e fáceis de aplicar já na próxima leitura.',
+              track: 'lendo',
+              weight: 4,
+              metrics: { clareza: 45, metodo: 40, ensino: 35 }
+            },
+            {
+              label: 'Uma formação contínua com cursos, mentorias e comunidade de estudos',
+              desc: 'Quero caminhar acompanhado(a), aprofundando mês a mês na Escola do Caminho.',
+              track: 'escola',
+              weight: 4,
+              metrics: { clareza: 82, metodo: 84, ensino: 86 }
+            }
+          ]
+        }
+      ];
+
+      let currentStep = -1; // -1 welcome, 0..4 questions, 5 form, 6 result
+      let answers = [];
+      let userLead = { name: '', email: '', whatsapp: '' };
+
+      function showToast(msg) {
+        const area = document.getElementById('toastArea');
+        const el = document.createElement('div');
+        el.className = 'fade-in pointer-events-auto bg-[#23221C] border border-[#C5A059]/60 text-[#F4F1EA] text-xs px-3.5 py-2.5 rounded-lg shadow-xl';
+        el.textContent = msg;
+        area.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.25s ease';
+          setTimeout(() => el.remove(), 260);
+        }, 2600);
+      }
+
+      function hideAllScreens() {
+        ['screenWelcome', 'screenQuestion', 'screenForm', 'screenResult'].forEach((id) => {
+          document.getElementById(id).classList.add('hidden');
+        });
+      }
+
+      function updateProgress() {
+        const area = document.getElementById('progressArea');
+        const label = document.getElementById('progressStepLabel');
+        const pct = document.getElementById('progressPercent');
+        const bar = document.getElementById('progressBar');
+
+        if (currentStep >= 0 && currentStep <= 5) {
+          area.classList.remove('hidden');
+          const total = QUESTIONS.length + 1;
+          const stepNum = currentStep + 1;
+          const percent = Math.round((stepNum / total) * 100);
+          label.textContent = currentStep < QUESTIONS.length
+            ? `Pergunta ${stepNum} de ${QUESTIONS.length}`
+            : 'Finalizando diagnóstico';
+          pct.textContent = `${percent}%`;
+          bar.style.width = `${percent}%`;
+        } else {
+          area.classList.add('hidden');
+        }
+      }
+
+      function renderQuestion(idx) {
+        hideAllScreens();
+        currentStep = idx;
+        updateProgress();
+
+        const q = QUESTIONS[idx];
+        const sec = document.getElementById('screenQuestion');
+        sec.classList.remove('hidden');
+
+        document.getElementById('qContext').textContent = q.context;
+        document.getElementById('qTitle').textContent = q.title;
+
+        const list = document.getElementById('qOptions');
+        list.innerHTML = '';
+
+        q.options.forEach((opt, optIdx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const isSelected = answers[idx] && answers[idx].optIdx === optIdx;
+          btn.className = `option-card w-full text-left rounded-xl p-4 flex items-start gap-3.5 ${isSelected ? 'selected' : ''}`;
+
+          const badge = document.createElement('span');
+          badge.className = 'w-6 h-6 rounded-full shrink-0 border border-[#C5A059]/45 text-[11px] font-cinzel text-[#C5A059] flex items-center justify-center mt-0.5';
+          badge.textContent = String.fromCharCode(65 + optIdx);
+
+          const textWrap = document.createElement('div');
+          textWrap.className = 'space-y-0.5';
+          const lbl = document.createElement('div');
+          lbl.className = 'text-sm sm:text-[15px] font-medium text-[#F4F1EA] leading-snug';
+          lbl.textContent = opt.label;
+          const desc = document.createElement('div');
+          desc.className = 'text-xs text-[#9E998B] leading-relaxed';
+          desc.textContent = opt.desc;
+
+          textWrap.appendChild(lbl);
+          textWrap.appendChild(desc);
+          btn.appendChild(badge);
+          btn.appendChild(textWrap);
+
+          btn.addEventListener('click', () => {
+            answers[idx] = { questionId: q.id, optIdx, ...opt };
+            if (idx < QUESTIONS.length - 1) {
+              renderQuestion(idx + 1);
+            } else {
+              renderForm();
+            }
+          });
+
+          list.appendChild(btn);
+        });
+      }
+
+      function renderForm() {
+        hideAllScreens();
+        currentStep = 5;
+        updateProgress();
+        document.getElementById('screenForm').classList.remove('hidden');
+        document.getElementById('formError').classList.add('hidden');
+      }
+
+      function computeDiagnosis() {
+        let scoreLendo = 0;
+        let scoreEscola = 0;
+        let sumClareza = 0;
+        let sumMetodo = 0;
+        let sumEnsino = 0;
+        let count = 0;
+
+        answers.forEach((a) => {
+          if (!a) return;
+          if (a.track === 'lendo') scoreLendo += a.weight;
+          else scoreEscola += a.weight;
+          sumClareza += a.metrics.clareza;
+          sumMetodo += a.metrics.metodo;
+          sumEnsino += a.metrics.ensino;
+          count++;
+        });
+
+        const avgClareza = count ? Math.round(sumClareza / count) : 45;
+        const avgMetodo = count ? Math.round(sumMetodo / count) : 40;
+        const avgEnsino = count ? Math.round(sumEnsino / count) : 35;
+        const recommended = scoreEscola > scoreLendo ? 'escola' : 'lendo';
+
+        const stageLabel = (val) => {
+          if (val < 38) return 'Inicial';
+          if (val < 58) return 'Em construção';
+          if (val < 76) return 'Intermediário';
+          return 'Pronto para aprofundar';
+        };
+
+        const ansById = {};
+        answers.forEach((a) => { if (a) ansById[a.questionId] = a.optIdx; });
+
+        const insightClareza = [
+          'Você tende a evitar livros mais densos (como os Profetas e cartas paulinas) por receio de interpretar errado.',
+          'Você já lê o texto, mas ainda depende de comentários prontos ou vídeos soltos para ter segurança no sentido.',
+          'Você já tem autonomia básica de leitura e agora busca firmeza em contexto histórico e linha teológica.',
+          'Você já lê com constância e tem base para avançar na exegese aplicada a livros mais densos.'
+        ][ansById.textos ?? 0];
+
+        const insightMetodo = [
+          'Hoje falta um roteiro simples de observação e contexto para destravar sua leitura sem ansiedade.',
+          'Você deseja sair da leitura fragmentada e construir constância devocional com profundidade real.',
+          'Seu momento pede organizar a base teológica em sequência — conectando história bíblica, doutrina e prática.',
+          'Você já estuda com seriedade e agora precisa refinar método para transformar estudo em ensino claro.'
+        ][ansById.objetivo ?? 0];
+
+        const insightEnsino = [
+          'Seu foco atual é consolidar primeiro a segurança na leitura pessoal antes de assumir frentes de ensino.',
+          'Você ainda ensina raramente, mas já demonstra cuidado em se preparar antes de subir ao púlpito ou dar aula.',
+          'Você já ensina em pequenos grupos ou EBD e ganha muito ao fortalecer sua base para responder dúvidas difíceis.',
+          'Você já prega ou lidera regularmente — seu próximo salto está em oficina prática e acompanhamento contínuo.'
+        ][ansById.ensino ?? 0];
+
+        return {
+          recommended,
+          scoreLendo,
+          scoreEscola,
+          meters: [
+            { label: 'Segurança na Interpretação', value: avgClareza, stage: stageLabel(avgClareza), insight: insightClareza },
+            { label: 'Estrutura de Estudo Bíblico', value: avgMetodo, stage: stageLabel(avgMetodo), insight: insightMetodo },
+            { label: 'Prontidão para Ensinar / Pregar', value: avgEnsino, stage: stageLabel(avgEnsino), insight: insightEnsino }
+          ]
+        };
+      }
+
+      function renderResult() {
+        hideAllScreens();
+        currentStep = 6;
+        updateProgress();
+
+        const diag = computeDiagnosis();
+        const firstName = userLead.name ? userLead.name.trim().split(/\s+/)[0] : '';
+        const greeting = firstName ? `${firstName}, ` : '';
+
+        const sec = document.getElementById('screenResult');
+        sec.classList.remove('hidden');
+
+        // Meters
+        const metersWrap = document.getElementById('resMeters');
+        metersWrap.innerHTML = '';
+        diag.meters.forEach((m) => {
+          const row = document.createElement('div');
+          row.className = 'space-y-1.5 pb-2.5 border-b border-[#25231D] last:border-b-0 last:pb-0';
+          row.innerHTML = `
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="font-medium text-[#ECE8DC]">${m.label}</span>
+              <span class="text-[11px] px-2 py-0.5 rounded-full bg-[#C5A059]/14 border border-[#C5A059]/35 text-[#DEC082] font-medium">${m.stage}</span>
+            </div>
+            <div class="w-full h-1.5 bg-[#26241E] rounded-full overflow-hidden">
+              <div class="h-full bg-[#C5A059] rounded-full transition-all duration-500" style="width: ${m.value}%"></div>
+            </div>
+            <p class="text-[11px] sm:text-xs text-[#A8A396] leading-relaxed">${m.insight}</p>
+          `;
+          metersWrap.appendChild(row);
+        });
+
+        const primaryCta = document.getElementById('resPrimaryCta');
+        const secondaryPlanCta = document.getElementById('resSecondaryPlanCta');
+        const buttonsGrid = document.getElementById('resButtonsGrid');
+        const pricingBox = document.getElementById('resPricingBox');
+        const altLink = document.getElementById('resAltLink');
+        const bulletsEl = document.getElementById('resBullets');
+        bulletsEl.innerHTML = '';
+
+        if (diag.recommended === 'lendo') {
+          document.getElementById('resBadge').textContent = 'Perfil: Base & Destravamento na Leitura';
+          document.getElementById('resHeadline').textContent = `${greeting}você não precisa de mais informação solta — precisa de método para ler com paz.`;
+          document.getElementById('resMirror').textContent = 'Suas respostas mostram desejo genuíno de levar a Bíblia a sério, mas hoje a falta de um roteiro claro faz você hesitar diante de textos mais densos ou sentir que está sempre dependendo da explicação de terceiros.';
+          document.getElementById('resTurningPoint').textContent = '“Quando você aprende as lentes certas de observação e contexto, a Bíblia deixa de ser um livro intimidador e volta a falar com clareza à sua mesa.”';
+
+          document.getElementById('resTag').textContent = 'Passo Inicial Prático';
+          document.getElementById('resProductTitle').textContent = 'Lendo a Bíblia Sem Medo';
+          document.getElementById('resProductSub').textContent = 'O passo inicial direto ao ponto para destravar sua interpretação bíblica com serenidade e fidelidade ao texto.';
+
+          const bullets = [
+            '2 aulas práticas de interpretação bíblica para aplicar já na sua próxima leitura.',
+            'Gravação bônus de mentoria sobre Exegese e Hermenêutica na prática.',
+            'Método claro e acessível, sem jargões complicados, para ler com segurança real.'
+          ];
+          bullets.forEach((b) => {
+            const li = document.createElement('li');
+            li.className = 'flex items-start gap-2.5';
+            li.innerHTML = `<span class="text-[#C5A059] mt-0.5">✦</span><span>${b}</span>`;
+            bulletsEl.appendChild(li);
+          });
+
+          pricingBox.innerHTML = `
+            <div class="flex items-baseline justify-between gap-2">
+              <span class="text-xs uppercase tracking-wider text-[#9E998B]">Investimento</span>
+              <div class="text-right">
+                <span class="font-serif-editorial text-2xl sm:text-3xl font-semibold text-[#F4F1EA]">R$ 27,00</span>
+                <span class="text-xs text-[#ACA79A] ml-1">pagamento único</span>
+              </div>
+            </div>
+          `;
+
+          buttonsGrid.className = 'grid grid-cols-1 gap-2.5';
+          primaryCta.textContent = 'Garantir meu acesso por R$ 27,00 →';
+          primaryCta.href = config.linkLendo || '#';
+          secondaryPlanCta.classList.add('hidden');
+          secondaryPlanCta.classList.remove('block');
+
+          document.getElementById('resAltPrefix').textContent = 'Já quer ir direto para a formação completa?';
+          document.getElementById('resAltTitle').textContent = 'Comunidade Escola do Caminho (a partir de R$ 49,90/mês)';
+          altLink.textContent = 'Assinar Mensal';
+          altLink.href = config.linkEscolaMensal || '#';
+        } else {
+          document.getElementById('resBadge').textContent = 'Perfil: Aprofundamento & Formação Contínua';
+          document.getElementById('resHeadline').textContent = `${greeting}você já passou da fase do básico — seu momento pede estrutura teológica e mentoria.`;
+          document.getElementById('resMirror').textContent = 'Suas respostas revelam maturidade e responsabilidade com as Escrituras. O seu desafio agora não é apenas ler, mas organizar sua base teológica, conectar a história bíblica e ensinar ou pregar com clareza e profundidade.';
+          document.getElementById('resTurningPoint').textContent = '“Estudar de forma isolada gera lacunas. Caminhar com método, curadoria teológica e acompanhamento transforma o seu preparo no púlpito e na sala de aula.”';
+
+          document.getElementById('resTag').textContent = 'Formação Completa';
+          document.getElementById('resProductTitle').textContent = 'Comunidade de Membros — Escola do Caminho';
+          document.getElementById('resProductSub').textContent = 'Acesso livre à comunidade e a todo o acervo estruturado para você estudar, pregar e ensinar com clareza:';
+
+          const bullets = [
+            'Biblioteca Teológica: navegue livremente pelos módulos da jornada formativa.',
+            'Oficina Ministerial: lives, aulões gravados e aplicações práticas voltadas à pregação e ao ensino.',
+            'Mesa de Estudos: trilhas e estudos diversos, como História da Bíblia, Estudo dos Evangelhos e outros temas.',
+            'E-books de apoio: materiais digitais para auxiliar e aprofundar seus estudos.'
+          ];
+          bullets.forEach((b) => {
+            const li = document.createElement('li');
+            li.className = 'flex items-start gap-2.5';
+            li.innerHTML = `<span class="text-[#C5A059] mt-0.5">✦</span><span>${b}</span>`;
+            bulletsEl.appendChild(li);
+          });
+
+          pricingBox.innerHTML = `
+            <div class="text-[11px] font-cinzel tracking-[0.14em] uppercase text-[#C5A059]">Escolha seu plano</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-0.5">
+              <div class="bg-[#1C1B17] border border-[#322F26] rounded-lg p-3 space-y-1">
+                <div class="text-xs font-semibold text-[#F4F1EA]">Plano Mensal — R$ 49,90/mês</div>
+                <p class="text-[11px] text-[#A8A396] leading-relaxed">Sem fidelidade, renovação mensal automática (cancele quando quiser).</p>
+              </div>
+              <div class="bg-[#1C1B17] border border-[#C5A059]/45 rounded-lg p-3 space-y-1">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-xs font-semibold text-[#F4F1EA]">Plano Anual — R$ 497,00</span>
+                  <span class="text-[10px] px-1.5 py-0.5 rounded bg-[#C5A059]/18 text-[#DEC082]">Economize R$ 101,80</span>
+                </div>
+                <p class="text-[11px] text-[#A8A396] leading-relaxed">Acesso por 365 dias, podendo parcelar em até 12x no cartão (com juros da plataforma).</p>
+              </div>
+            </div>
+          `;
+
+          buttonsGrid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-2.5';
+          primaryCta.textContent = 'Assinar Mensal (R$ 49,90) →';
+          primaryCta.href = config.linkEscolaMensal || '#';
+          secondaryPlanCta.textContent = 'Assinar Anual (R$ 497,00) →';
+          secondaryPlanCta.href = config.linkEscolaAnual || '#';
+          secondaryPlanCta.classList.remove('hidden');
+          secondaryPlanCta.classList.add('block');
+
+          document.getElementById('resAltPrefix').textContent = 'Prefere começar com um passo mais enxuto?';
+          document.getElementById('resAltTitle').textContent = 'Lendo a Bíblia Sem Medo — R$ 27,00 (pagamento único)';
+          altLink.textContent = 'Garantir por R$ 27,00';
+          altLink.href = config.linkLendo || '#';
+        }
+
+        // Optional WhatsApp button for questions only (no diagnosis sent)
+        const waBtn = document.getElementById('resWhatsappCta');
+        const cleanWa = (config.whatsapp || '').replace(/\D/g, '');
+        if (cleanWa.length >= 10) {
+          const msg = 'Olá Albert! Fiz o diagnóstico da Escola do Caminho e gostaria de tirar uma dúvida sobre os cursos.';
+          waBtn.href = `https://wa.me/${cleanWa}?text=${encodeURIComponent(msg)}`;
+          waBtn.textContent = 'Tirar dúvidas pelo WhatsApp';
+          waBtn.classList.remove('hidden');
+          waBtn.classList.add('block');
+        } else {
+          waBtn.classList.add('hidden');
+          waBtn.classList.remove('block');
+        }
+      }
+
+      async function recordLead(skipped) {
+        const diag = computeDiagnosis();
+        const entry = {
+          timestamp: new Date().toISOString(),
+          name: skipped ? '(Não informado)' : userLead.name.trim(),
+          email: skipped ? '' : userLead.email.trim(),
+          whatsapp: skipped ? '' : userLead.whatsapp.trim(),
+          recommendation: diag.recommended === 'lendo' ? 'Lendo a Bíblia Sem Medo' : 'Escola do Caminho (Membros)',
+          answers: answers.map((a) => a ? a.label : '').join(' | ')
+        };
+
+        leads.push(entry);
+        saveLeadsStorage();
+        updateLeadsCount();
+
+        if (!skipped && config.webhookUrl && config.webhookUrl.startsWith('https://')) {
+          try {
+            const isAppsScript = config.webhookUrl.includes('script.google.com');
+            await fetch(config.webhookUrl, {
+              method: 'POST',
+              mode: isAppsScript ? 'no-cors' : 'cors',
+              headers: { 'Content-Type': isAppsScript ? 'text/plain;charset=utf-8' : 'application/json' },
+              body: JSON.stringify(entry)
+            });
+          } catch (_) {
+            // Silently fail open so user always sees their diagnosis
+          }
+        }
+      }
+
+      function updateLeadsCount() {
+        const el = document.getElementById('leadsCount');
+        if (el) el.textContent = String(leads.length);
+      }
+
+      // Bindings
+      document.getElementById('btnStartQuiz').addEventListener('click', () => {
+        answers = [];
+        renderQuestion(0);
+      });
+
+      document.getElementById('btnBack').addEventListener('click', () => {
+        if (currentStep > 0) renderQuestion(currentStep - 1);
+        else {
+          hideAllScreens();
+          currentStep = -1;
+          updateProgress();
+          document.getElementById('screenWelcome').classList.remove('hidden');
+        }
+      });
+
+      document.getElementById('btnFormBack').addEventListener('click', () => {
+        renderQuestion(QUESTIONS.length - 1);
+      });
+
+      document.getElementById('btnSkipForm').addEventListener('click', () => {
+        userLead = { name: '', email: '', whatsapp: '' };
+        recordLead(true);
+        renderResult();
+      });
+
+      document.getElementById('leadForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const name = document.getElementById('leadName').value.trim();
+        const email = document.getElementById('leadEmail').value.trim();
+        const whatsapp = document.getElementById('leadWhatsapp').value.trim();
+        const err = document.getElementById('formError');
+
+        if (!name || !email || !email.includes('@') || !whatsapp) {
+          err.textContent = 'Por favor, preencha seu nome, um e-mail válido e seu WhatsApp para liberar o diagnóstico.';
+          err.classList.remove('hidden');
+          return;
+        }
+        err.classList.add('hidden');
+        userLead = { name, email, whatsapp };
+        await recordLead(false);
+        renderResult();
+      });
+
+      document.getElementById('btnRestart').addEventListener('click', () => {
+        answers = [];
+        hideAllScreens();
+        currentStep = -1;
+        updateProgress();
+        document.getElementById('screenWelcome').classList.remove('hidden');
+      });
+
+      // Admin Modal Logic
+      const adminModal = document.getElementById('adminModal');
+      const btnOpenAdmin = document.getElementById('btnOpenAdmin');
+
+      function openAdmin() {
+        document.getElementById('cfgLinkLendo').value = config.linkLendo || '';
+        document.getElementById('cfgLinkEscolaMensal').value = config.linkEscolaMensal || '';
+        document.getElementById('cfgLinkEscolaAnual').value = config.linkEscolaAnual || '';
+        document.getElementById('cfgWhatsapp').value = config.whatsapp || '';
+        document.getElementById('cfgWebhook').value = config.webhookUrl || '';
+        updateLeadsCount();
+        adminModal.classList.remove('hidden');
+        adminModal.classList.add('flex');
+      }
+
+      function closeAdmin() {
+        adminModal.classList.add('hidden');
+        adminModal.classList.remove('flex');
+      }
+
+      btnOpenAdmin.addEventListener('click', openAdmin);
+      document.getElementById('btnCloseAdmin').addEventListener('click', closeAdmin);
+      adminModal.addEventListener('click', (e) => { if (e.target === adminModal) closeAdmin(); });
+
+      function readAdminInputs() {
+        config.linkLendo = document.getElementById('cfgLinkLendo').value.trim() || DEFAULT_CONFIG.linkLendo;
+        config.linkEscolaMensal = document.getElementById('cfgLinkEscolaMensal').value.trim() || DEFAULT_CONFIG.linkEscolaMensal;
+        config.linkEscolaAnual = document.getElementById('cfgLinkEscolaAnual').value.trim() || DEFAULT_CONFIG.linkEscolaAnual;
+        config.whatsapp = document.getElementById('cfgWhatsapp').value.trim();
+        config.webhookUrl = document.getElementById('cfgWebhook').value.trim();
+        saveConfigStorage();
+      }
+
+      document.getElementById('btnSaveConfig').addEventListener('click', () => {
+        readAdminInputs();
+        if (currentStep === 6) renderResult();
+        closeAdmin();
+        showToast('Links e configurações salvos!');
+      });
+
+      document.getElementById('btnExportCsv').addEventListener('click', () => {
+        if (!leads.length) {
+          showToast('Ainda não há respostas registradas.');
+          return;
+        }
+        const header = ['Data', 'Nome', 'Email', 'WhatsApp', 'Recomendacao', 'Respostas'];
+        const rows = leads.map((l) => [
+          l.timestamp, l.name, l.email, l.whatsapp, l.recommendation, l.answers
+        ].map((v) => `"${String(v || '').replace(/"/g, '""')}"`).join(','));
+        const csv = [header.join(','), ...rows].join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'leads-diagnostico-escola-do-caminho.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Arquivo CSV baixado!');
+      });
+
+      document.getElementById('btnDownloadPublished').addEventListener('click', () => {
+        readAdminInputs();
+        const publishedCfg = {
+          linkLendo: config.linkLendo,
+          linkEscolaMensal: config.linkEscolaMensal,
+          linkEscolaAnual: config.linkEscolaAnual,
+          whatsapp: config.whatsapp,
+          webhookUrl: config.webhookUrl,
+          hideAdmin: true
+        };
+        const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const replaced = fullHtml.replace(
+          /\/\/ EMBEDDED_CONFIG_START[\s\S]*?\/\/ EMBEDDED_CONFIG_END/,
+          `// EMBEDDED_CONFIG_START\n      const DEFAULT_CONFIG = ${JSON.stringify(publishedCfg, null, 6)};\n      // EMBEDDED_CONFIG_END`
+        );
+        const blob = new Blob([replaced], { type: 'text/html;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'index.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('index.html pronto para publicar na sua bio foi baixado!');
+      });
+
+      // Init
+      loadStorage();
+      if (DEFAULT_CONFIG.hideAdmin) {
+        btnOpenAdmin.classList.add('hidden');
+      }
+      updateLeadsCount();
+    })();
+  </script>
+</body>
+</html>
